@@ -1,18 +1,21 @@
-# KlubKu API – REST API Manajemen Klub Olahraga
+# 0021_API_KlubKu
 
-Backend REST API untuk aplikasi Android **KlubKu** (Project Akhir PAM 2026 – TI UMY).
+REST API KlubKu (Express.js + MySQL).
 
-| | |
-|---|---|
-| **Nama** | Muhammad Riswanda Putra Nugraha |
-| **NIM** | 20240140021 |
-| **Repository** | `0021_API_KlubKu` |
-| **Stack** | Express.js (Node.js), MySQL[cite: 2, 3] |
+## Menjalankan
+1. `npm install`
+2. Impor `schema.sql` ke MySQL.
+3. Salin `.env.example` menjadi `.env`, lalu isi.
+4. `npm start`
+5. Daftar lewat `POST /auth/register`, lalu jadikan Pengurus:
+   `UPDATE users SET role='pengurus' WHERE email='emailmu';`
 
----
-
-## 🛠️ Cara Menjalankan
-
-1. Install dependensi:
-   ```bash
-   npm install
+## Endpoint
+| Endpoint | Metode | Akses |
+|---|---|---|
+| /auth/register, /auth/login, /auth/refresh | POST | Publik |
+| /auth/logout, /auth/me | POST, GET | Login |
+| /anggota | CRUD, ?q= | Pengurus |
+| /sesi, /inventaris | GET ?q= (semua), POST/PUT/DELETE (Pengurus) | |
+| /presensi | GET ?q=&sesi_id=&status=, POST (semua), PUT/DELETE (Pengurus) | |
+| /pemakaian | CRUD, ?q= | Pengurus |
